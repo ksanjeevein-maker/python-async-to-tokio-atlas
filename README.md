@@ -1,36 +1,39 @@
 # Python Async to Tokio Atlas
 
-A migration atlas for developers moving from `asyncio` to Tokio. It covers tasks, cancellation, coordination, channels, timeouts, and runtime-aware ownership patterns in Rust.
+A migration atlas for developers moving from `asyncio` to Tokio.
 
-Async feels similar on the surface, but task spawning, cancellation, and shared state behave very differently once Rust's ownership model joins the conversation.
+The important jump is from loosely shared coroutine state into runtime-aware ownership, explicit task composition, and deliberate cancellation behavior.
 
-## Best use
+## What makes this repo more useful now
 
-- rewriting async Python services into Rust
-- teaching teams what `create_task`, `gather`, and queues become in Tokio
-- reviewing cancellation, timeout, and channel design in new Rust services
-- mapping async HTTP and background worker code into Rust runtime patterns
+- A stronger learning path for self-study and onboarding
+- A worked example that shows the migration or debugging move end to end
+- A mental-model diagram for fast orientation
+- A review checklist for code review or design review
+- Portable agent files for Codex, Copilot, Cursor, and Antigravity
 
-## Core topics
+## Learning path
 
-- event loop vs runtime thinking
-- task creation, joining, and structured coordination
-- timeouts, cancellation, and `select!`
-- channels and shared state
-- runtime-safe ownership for spawned work
+- Start with runtime and task composition: `join!`, `spawn`, and why not every future should be spawned.
+- Then learn timeout and cancellation semantics with `select!` and abort handles.
+- Move into channels and producer-consumer patterns.
+- Finish by reviewing ownership and shared-state tradeoffs in real async service code.
 
-## Questions this pack should answer well
+## High-signal traps
 
-- What replaces `asyncio.gather` in Tokio?
-- How should I port `asyncio.Queue` workers?
-- What is the right way to express timeouts and cancellation?
-- Why does data that worked fine in Python stop compiling after `tokio::spawn`?
+- Assuming borrowed values can be moved into spawned tasks just because Python coroutines shared them fine.
+- Using `spawn` for work that could stay inline and simpler.
+- Treating timeout behavior as a wrapper detail instead of part of the API contract.
+- Reaching for shared mutable state before considering channels and ownership transfer.
 
-## When not to use this pack
+## Read this next
 
-- low-level scheduler implementation details
-- non-Tokio runtimes such as async-std or smol
-- CPU-bound parallelism unrelated to async I/O
+- Main portable guide: `AGENTS.md`
+- Decision guide: `docs/decision-guide.md`
+- Worked example: `examples/worked-example.md`
+- Mental-model diagram: `docs/mental-model-map.md`
+- Review checklist: `docs/review-checklist.md`
+- Official references: `official-references.md`
 
 ## Agent formats
 
@@ -40,9 +43,3 @@ Async feels similar on the surface, but task spawning, cancellation, and shared 
 - Cursor rule: `.cursor/rules/python-async-tokio-atlas.mdc`
 - Antigravity-style rule: `.agent/rules/python-async-tokio-atlas.md`
 - Antigravity-style skill: `.agent/skills/python-async-tokio-atlas/`
-
-## Source policy
-
-- Prefer official framework and library docs first.
-- Prefer official GitHub org repos second.
-- Re-check official docs when framework behavior may have changed.

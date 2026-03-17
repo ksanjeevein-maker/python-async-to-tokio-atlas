@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Async to Tokio Atlas"
+  short_description: "Translate asyncio habits into Tokio patterns"
+  default_prompt: "Use $python-async-tokio-atlas to explain the target-side pattern, mindset shift, and official references for this task."
